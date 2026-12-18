@@ -2,7 +2,7 @@
 
 # Pinned by content digest (multi-arch index: linux/amd64 + linux/arm64).
 # Bump deliberately: `make digest-check` prints the current tag digests.
-ARG NODE_IMAGE=docker.io/library/node:24-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54
+ARG NODE_IMAGE=docker.io/library/node:24-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
 
 # ---------------------------------------------------------------------------
 # Stage 1: resolve dependencies from the lockfile only. No scripts run, so a
