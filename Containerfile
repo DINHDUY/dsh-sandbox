@@ -8,6 +8,9 @@ ARG NODE_IMAGE=docker.io/library/node:24-slim@sha256:115c0283a4266dd3efe6c0cd384
 # Stage 1: resolve dependencies from the lockfile only. No scripts run, so a
 # compromised dependency cannot execute during the build. node-pty and koffi
 # ship prebuilt binaries for every platform, so nothing needs to be compiled.
+# Prebuilds for foreign platforms are pruned: this runtime image never loads
+# them, and the desktop release bundles the image, whose non-Linux Mach-O
+# binaries make macOS notarization reject the application.
 # ---------------------------------------------------------------------------
 # NODE_IMAGE is tagged and digest-pinned above; Hadolint cannot resolve ARGs.
 # hadolint ignore=DL3006
@@ -21,7 +24,9 @@ ENV NPM_CONFIG_UPDATE_NOTIFIER=false \
     NPM_CONFIG_FUND=false \
     NPM_CONFIG_AUDIT=false
 
-RUN npm ci --omit=dev --ignore-scripts
+RUN npm ci --omit=dev --ignore-scripts \
+    && find node_modules -type d \( -name 'darwin-*' -o -name 'win32-*' \) \
+       -path '*/prebuilds/*' -prune -exec rm -rf {} +
 
 # ---------------------------------------------------------------------------
 # Stage 2: runtime. Only node_modules and the generated bin shim are copied,
